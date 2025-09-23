@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="R. Harini | CSE Student | Portfolio">
+<title>R. Harini | Portfolio</title>
+<style>
+/* ===== Reset & Base Styles ===== */
+*{margin:0;padding:0;box-sizing:border-box;font-family: 'Poppins', sans-serif;}
+body{background:#f5f5f5;color:#333;line-height:1.6;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+
+/* ===== Header ===== */
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 50px;background:#222;color:#fff;position:sticky;top:0;z-index:100;}
+header .logo{font-size:1.5rem;font-weight:700;}
+header nav ul{display:flex;gap:20px;}
+header nav ul li a{padding:5px 10px;transition:0.3s;}
+header nav ul li a:hover, header nav ul li a.active{background:#fff;color:#222;border-radius:5px;}
+
+/* ===== Hero Section ===== */
+section.hero{display:flex;justify-content:space-between;align-items:center;padding:100px 50px;background:#4b6cb7;background:linear-gradient(135deg,#4b6cb7,#182848);color:#fff;}
+.hero .content h1{font-size:2.5rem;margin-bottom:10px;}
+.hero .content p{font-size:1.2rem;margin-bottom:20px;}
+.hero .content .btn{display:inline-block;padding:10px 20px;background:#fff;color:#222;font-weight:600;border-radius:5px;transition:0.3s;}
+.hero .content .btn:hover{background:#222;color:#fff;}
+.hero img{width:300px;border-radius:50%;border:5px solid #fff;}
+
+/* ===== Sections ===== */
+section{padding:80px 50px;}
+h2.heading{text-align:center;font-size:2rem;margin-bottom:40px;position:relative;}
+h2.heading span{color:#4b6cb7;}
+section .row{display:flex;flex-wrap:wrap;gap:30px;align-items:center;justify-content:center;}
+section .row .content{flex:1;min-width:300px;}
+section .row .image img{width:100%;border-radius:10px;}
+
+/* ===== Animations ===== */
+.animate{opacity:0; transform: translateY(20px); transition: all 0.8s ease-out;}
+.animate.show{opacity:1; transform: translateY(0);}
+
+/* ===== About ===== */
+.about .tag{display:block;font-weight:600;color:#4b6cb7;margin-bottom:15px;}
+.about .box-container{display:flex;gap:30px;flex-wrap:wrap;margin-top:20px;}
+.about .box{background:#fff;padding:20px;border-radius:10px;box-shadow:0 4px 6px rgba(0,0,0,0.1);}
+.about .box span{font-weight:600;color:#4b6cb7;}
+
+/* ===== Skills ===== */
+.skills .container{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;}
+.skills .bar{
+  background:#4b6cb7;color:#fff;padding:20px 30px;border-radius:10px;text-align:center;font-weight:600;
+  box-shadow:0 4px 6px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+  animation: float 2s ease-in-out infinite;
+  font-size:1.1rem;
+}
+.skills .bar:hover{
+  transform: translateY(-10px) scale(1.05);
+  box-shadow:0 15px 25px rgba(0,0,0,0.3);
+}
+@keyframes float{
+  0%, 100%{transform: translateY(0);}
+  50%{transform: translateY(-8px);}
+}
+
+/* ===== Education ===== */
+.education .box-container{display:flex;flex-wrap:wrap;gap:30px;justify-content:center;}
+.education .box{background:#fff;padding:20px;border-radius:10px;box-shadow:0 4px 6px rgba(0,0,0,0.1); transition: transform 0.5s, opacity 0.5s;}
+.education .box h3{margin-bottom:5px;font-size:1.2rem;}
+.education .box h4{color:#555;margin-top:5px;}
+
+/* ===== Projects ===== */
+.work .box-container{display:flex;flex-wrap:wrap;gap:30px;justify-content:center;}
+.work .box{
+  background:#182848;color:#fff;border-radius:10px;padding:30px 20px;width:250px;
+  cursor:pointer;position:relative;
+  box-shadow:0 4px 6px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+  opacity:0; transform: translateY(20px);
+}
+.work .box.show{
+  opacity:1; transform: translateY(0); transition: all 0.6s ease-out;
+}
+.work .box:hover{
+  transform: translateY(-10px) scale(1.05);
+  box-shadow:0 15px 25px rgba(0,0,0,0.3);
+}
+.work .box .content h3{margin-bottom:10px;font-size:1.1rem;}
+.work .box .content p{font-size:0.9rem;line-height:1.4;}
+
+/* ===== Experience ===== */
+.experience .timeline{position:relative;margin:0 auto;padding:20px 0;max-width:900px;}
+.experience .timeline::after{content:'';position:absolute;width:6px;background:#4b6cb7;top:0;bottom:0;left:50%;transform:translateX(-50%);}
+.experience .timeline .container{padding:20px 30px;position:relative;width:50%; opacity:0; transform: translateY(20px); transition: all 0.6s ease-out;}
+.experience .timeline .container.show{opacity:1; transform: translateY(0);}
+.experience .timeline .container.left{left:0;}
+.experience .timeline .container.right{left:50%;}
+.experience .timeline .container .content{padding:20px;background:#fff;border-radius:10px;box-shadow:0 4px 6px rgba(0,0,0,0.1);}
+.experience .timeline .container.left::before,
+.experience .timeline .container.right::before{content:'';position:absolute;width:20px;height:20px;background:#4b6cb7;top:20px;border-radius:50%;z-index:1;}
+.experience .timeline .container.left::before{right:-10px;}
+.experience .timeline .container.right::before{left:-10px;}
+
+/* ===== Achievements ===== */
+.achievements .box-container{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;}
+.achievements .box{background:#fff;padding:20px;border-radius:10px;box-shadow:0 4px 6px rgba(0,0,0,0.1); transition: transform 0.5s, opacity 0.5s; opacity:0; transform: translateY(20px);}
+.achievements .box.show{opacity:1; transform: translateY(0); font-size:1rem; text-align:left;}
+
+/* ===== Footer ===== */
+.footer{background:#222;color:#fff;padding:50px;display:flex;flex-wrap:wrap;gap:30px;justify-content:center;text-align:center;}
+.footer a{color:#4b6cb7;}
+.footer .share a{margin:0 5px;}
+.footer h3{margin-bottom:15px;}
+.footer p{margin-bottom:10px;}
+.footer .credit{margin-top:30px;font-size:0.9rem;}
+
+/* ===== Scroll Top Button ===== */
+#scroll-top{position:fixed;bottom:20px;right:20px;background:#4b6cb7;color:#fff;padding:10px 15px;border-radius:50%;cursor:pointer;font-size:20px;display:none;transition:0.3s;}
+#scroll-top:hover{background:#182848;}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <a href="#" class="logo">R. Harini</a>
+  <nav>
+    <ul>
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#work">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+  <div class="content">
+    <h1>Hi, I'm R. Harini</h1>
+    <p>CSE Student | UI/UX & Java Developer</p>
+    <a href="#about" class="btn">About Me</a>
+  </div>
+  <img src="your-photo1.jpg" alt="R. Harini">
+</section>
+
+<!-- About -->
+<section class="about animate" id="about">
+  <h2 class="heading">About <span>Me</span></h2>
+  <div class="row">
+    <div class="image">
+      <img src="your-photo.jpg" alt="R. Harini">
+    </div>
+    <div class="content">
+      <span class="tag">CSE Student</span>
+      <p>I am a passionate CSE student skilled in Python, Java, Flutter, HTML, CSS, and UI/UX design. I build innovative apps and design intuitive user interfaces with modern practices.</p>
+      <div class="box-container">
+        <div class="box">
+          <p><span>Phone:</span> 7305672004</p>
+          <p><span>Email:</span> hariniraju74@gmail.com</p>
+          <p><span>Languages:</span> English, Tamil</p>
+        </div>
+        <div class="box">
+          <p><span>Location:</span> Suchindrum, Nagercoil, India</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section class="skills" id="skills">
+  <h2 class="heading">Skills & <span>Abilities</span></h2>
+  <div class="container">
+    <div class="bar">Python</div>
+    <div class="bar">Java</div>
+    <div class="bar">Flutter</div>
+    <div class="bar">HTML</div>
+    <div class="bar">CSS</div>
+    <div class="bar">UI/UX Design</div>
+  </div>
+</section>
+
+<!-- Education -->
+<section class="education animate" id="education">
+  <h2 class="heading">Education</h2>
+  <div class="box-container">
+    <div class="box"> <h3>Arunachala College of Engineering for Women</h3> <h4>Engineering (CSE)</h4> </div>
+    <div class="box"> <h3>St. Teresa's Matric Hr. Sec. School</h3> <h4>High School</h4> </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section class="work" id="work">
+  <h2 class="heading">Projects</h2>
+  <div class="box-container">
+    <div class="box">
+      <div class="content">
+        <h3>Smart Vehicle Parking App</h3>
+        <p>Built a parking app to log daily entries, generate PDF summaries, and manage records securely with Firebase.</p>
+      </div>
+    </div>
+    <div class="box">
+      <div class="content">
+        <h3>UI/UX Prototypes</h3>
+        <p>Designed mobile app flows (login, profile, post feed) applying modern design and accessibility principles.</p>
+      </div>
+    </div>
+    <div class="box">
+      <div class="content">
+        <h3>Deloitte Virtual Internship</h3>
+        <p>Analyzed downtime data, created dashboards, and classified pay fairness metrics.</p>
+      </div>
+    </div>
+    <div class="box">
+      <div class="content">
+        <h3>Real-Time Fire & Smoke Detection</h3>
+        <p>Detects fire & smoke in real-time using Python and OpenCV, provides immediate alerts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section class="experience animate" id="experience">
+  <h2 class="heading">Experience</h2>
+  <div class="timeline">
+    <div class="container left">
+      <div class="content">
+        <h3>Web Development Intern</h3>
+        <p>InternPe (Mar 2024 – Apr 2024, Remote)</p>
+      </div>
+    </div>
+    <div class="container right">
+      <div class="content">
+        <h3>Python Developer Intern</h3>
+        <p>Srishti Innovative, Trivandrum (2024)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Achievements -->
+<section class="achievements animate" id="achievements">
+  <h2 class="heading">Achievements</h2>
+  <div class="box-container">
+    <div class="box">Patent Filed: AI-Based Driver Emotion Detection System</div>
+    <div class="box">ISTE Student Award – College Recognition</div>
+    <div class="box">Completed UI/UX Designing Course – ChatGPT / Simplilearn SkillUp (2025)</div>
+    <div class="box">Completed Graphic Design Basics – Simplilearn SkillUp (2025)</div>
+    <div class="box">3rd Prize: Elocution (Independence Day)</div>
+    <div class="box">1st Prize: Essay Writing (Women’s Day)</div>
+    <div class="box">2nd Prize: Collage Making (Women’s Day)</div>
+    <div class="box">2nd Prize: Debugging (Technovate 2k24)</div>
+    <div class="box">2nd Prize: Webpage Competition</div>
+  </div>
+</section>
+
+<!-- Footer -->
+<section class="footer">
+  <div class="box">
+    <h3>Connect with me</h3>
+    <div class="share">
+      <a href="https://linkedin.com/in/hariniraju74" target="_blank">LinkedIn</a>
+      <a href="https://github.com/harini123-bit" target="_blank">GitHub</a>
+      <a href="https://behance.net/hariniharinir" target="_blank">Behance</a>
+    </div>
+  </div>
+  <div class="credit">Designed & Developed by R. Harini</div>
+</section>
+
+<!-- Scroll Top -->
+<a href="#home" id="scroll-top">&#8679;</a>
+
+<script>
+// Scroll Top Button
+const scrollTopBtn = document.getElementById("scroll-top");
+window.addEventListener("scroll", () => {
+  scrollTopBtn.style.display = window.scrollY > 300 ? "block" : "none";
+});
+scrollTopBtn.addEventListener("click", () => window.scrollTo({top:0, behavior:"smooth"}));
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('show'); });
+}, {threshold:0.2});
+
+document.querySelectorAll('.animate, .work .box, .experience .timeline .container, .education .box, .achievements .box').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
